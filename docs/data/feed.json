@@ -1,5 +1,291 @@
 [
   {
+    "id": "github_issue_131",
+    "source": "github",
+    "author": "goolamabbas",
+    "content": "[Issue] [Feature Request] Custom droids: document/guarantee tools: [] and add clean-context options (omitAgentsMd / Skill opt-out)\n\n### Summary\n\nRequesting two small improvements to custom droid frontmatter for clean-room / isolated subagents (such as blind peer review, red-teaming, and evals):\n\n1. **Officially document and guarantee `tools: []` semantics** (mirroring the documented `mcpServers: []` contract).\n2. **Add opt-in clean-context frontmatter flags** (e.g. `omitAgentsMd: true`, and an option to exclude `Skill` / `TodoWrite`) so a custom droid can run strictly on the prompt supplied by the coordinator.\n\n---\n\n### Use ",
+    "url": "https://github.com/Factory-AI/factory/issues/131",
+    "timestamp": "2026-12-05T09:12:37Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 131
+    }
+  },
+  {
+    "id": "github_issue_129",
+    "source": "github",
+    "author": "ysankpia",
+    "content": "[Issue] outputDegeneration aborts long turns on thinking deltas, with no setting to scope or tune it\n\n## Summary\n\n`LLMOutputDegenerationError` (`reason: \"outputDegeneration\"`) aborts otherwise healthy long turns when the *thinking* channel repeats a short block. On this machine it fired 97 times in a ~4 hour window, across 4 sessions of a long agentic task, with **every stack frame in `onThinkingDelta` and none in `onTextDelta`**. There is no setting to disable, scope, or tune the check.\n\nFor reasoning models this is a hard blocker: thinking is scratch space, small-block repetition there is a kn",
+    "url": "https://github.com/Factory-AI/factory/issues/129",
+    "timestamp": "2026-12-04T11:30:14Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 129
+    }
+  },
+  {
+    "id": "github_issue_128",
+    "source": "github",
+    "author": "tathagatv",
+    "content": "[Issue] Cursor IDE integration stays disconnected after macOS sleep: no auto-reconnect after heartbeat timeout\n\n## Summary\n\nWhen the Mac goes to sleep with a Droid session running in Cursor's integrated terminal, Droid's IDE client hits its heartbeat timeout on wake and marks the IDE connection as lost. It never tries to reconnect, so the IDE integration (editor context plus the `ide_getIdeDiagnostics` / `ide_openFile` tools) stays disconnected until I run `/ide` by hand. I have to do this after every wake.\n\nThe Cursor side is healthy the whole time. The extension's server keeps the same PID, port, and lo",
+    "url": "https://github.com/Factory-AI/factory/issues/128",
+    "timestamp": "2026-12-03T17:19:54Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 128
+    }
+  },
+  {
+    "id": "github_issue_127",
+    "source": "github",
+    "author": "samvallad33",
+    "content": "[Issue] Add Vestige to the droid MCP registry\n\nPlease consider adding [Vestige](https://github.com/samvallad33/vestige) to Droid's built-in `/mcp` registry.\n\nVestige stops AI coding agents from running destructive shell commands, leaking `.env` secrets, or forgetting yesterday's architectural decisions across sessions. It runs locally in Rust over stdio with no cloud dependencies or API keys required.\n\n- Package: `npx -y vestige-mcp-server`\n- Transport: `stdio`\n- Auth: None required, runs completely locally on the developer's machine\n- Sourc",
+    "url": "https://github.com/Factory-AI/factory/issues/127",
+    "timestamp": "2026-12-03T05:51:40Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 127
+    }
+  },
+  {
+    "id": "github_issue_126",
+    "source": "github",
+    "author": "angelafeliciaa",
+    "content": "[Issue] [Bug] `/install-code-review` single-repo flow always says the GitHub App isn't installed\n\n## Summary\n\nStep 5 of the single-repo flow runs:\n\n```\ngh api /repos/{owner}/{repo}/installation --jq '.id' 2>/dev/null\n```\n\nThat endpoint only accepts a GitHub App JWT ([docs](https://docs.github.com/en/rest/apps/apps#get-a-repository-installation-for-the-authenticated-app)). A `gh` user token always gets a 401, which `2>/dev/null` hides. Droid then says the app isn't installed and stops, even when it is.\n\n```\n$ gh api /repos/cli/cli/installation\n{\"message\":\"A JSON web token could not be decoded",
+    "url": "https://github.com/Factory-AI/factory/issues/126",
+    "timestamp": "2026-12-02T01:42:48Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 126
+    }
+  },
+  {
+    "id": "github_issue_125",
+    "source": "github",
+    "author": "furkanerday",
+    "content": "[Issue] Add LogBrew to the droid MCP registry\n\nPlease add LogBrew to the built-in MCP registry that `/mcp` shows under Add from Registry.\n\nLogBrew is error monitoring, logs, and APM. Its hosted MCP server lets Droid read a project's errors, logs, and traces and help fix the bug behind them. The registry already has Sentry for the same job.\n\n- URL: https://logbrew.co/mcp\n- Transport: Streamable HTTP (`--type http`)\n- Auth: OAuth. The user signs in and picks the projects Droid can read. No API key, no local install.\n- Source and docs: https://",
+    "url": "https://github.com/Factory-AI/factory/issues/125",
+    "timestamp": "2026-12-01T09:52:11Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 125
+    }
+  },
+  {
+    "id": "github_issue_124",
+    "source": "github",
+    "author": "probe528-maker",
+    "content": "[Issue] [Bug] Word document preview goes blank when the document contains a table\n\n## Summary\n\nIn the Factory desktop app, the inline Word document preview becomes completely blank whenever a `.docx.json` document contains a `table` block. The same document renders correctly as soon as the table is removed.\n\n## Environment\n\n- Factory Desktop: **1.24.0**\n- Desktop build: **17078**\n- macOS: **27.2.0**\n- Hardware: **Apple M2 (arm64)**\n\n## Minimal reproduction\n\nCreate `tmp/word-table-repro.docx.json` in the current workspace with the following content, then open its Word card in t",
+    "url": "https://github.com/Factory-AI/factory/issues/124",
+    "timestamp": "2026-12-01T04:33:09Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 124
+    }
+  },
+  {
+    "id": "github_issue_123",
+    "source": "github",
+    "author": "NerdyViking",
+    "content": "[Issue] Permission to package and redistribute Droid CLI for Omarchy Linux (omacom/omarchy-pkgs)\n\nHi Factory team,\n\nI have an open PR to add `droid` as a default coding agent in **Omarchy** (Arch-based Linux distro): https://github.com/omacom/omarchy/pull/17766\n\nOmarchy recently moved all coding agent CLIs to signed Arch packages hosted on `pkgs.omarchy.org` (`omacom/omarchy-pkgs`), updated automatically every hour from each vendor's official releases (zero maintenance needed from Factory). Because `npm:droid` is `UNLICENSED` and Factory's terms restrict redistribution, Omarchy needs Factory",
+    "url": "https://github.com/Factory-AI/factory/issues/123",
+    "timestamp": "2026-11-30T18:08:41Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 123
+    }
+  },
+  {
+    "id": "github_issue_122",
+    "source": "github",
+    "author": "leitxio",
+    "content": "[Issue] Scheduled automation on an active self-hosted computer saves as active but cannot start (HTTP 424)\n\n**Environment:** Droid 1.23.0 on Linux, using Factory’s setup chat from the self-hosted computer that should run the automation. Observed with two separate scheduled automations.\n\n**Steps to reproduce**\n1. Register a self-hosted Droid Computer, run the daemon, and confirm Factory lists the computer as active.\n2. In the setup chat, create a scheduled automation. When asked where to run it, choose “Factory on <computer> (Recommended)” rather than the local-only scheduler on the same machine.\n3. Ch",
+    "url": "https://github.com/Factory-AI/factory/issues/122",
+    "timestamp": "2026-11-30T07:43:10Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 122
+    }
+  },
+  {
+    "id": "github_discussion_121",
+    "source": "github",
+    "author": "EveningStudy",
+    "content": "[Discussion] Verre adds a cross-platform desktop view for local Factory Droid sessions\n\nI built Verre as a small desktop workspace for native coding CLIs. Its Factory Droid preset starts the installed `droid` binary in ACP daemon mode, with a session view for streaming progress and any approval requests exposed by Droid.\n\nI wanted a way to keep a Droid conversation visible alongside a different tool without migrating the agent’s sign-in or configuration. The client includes a per-session wire log and a paired-browser view for checking a long task from another device on a private ne",
+    "url": "https://github.com/Factory-AI/factory/discussions/121",
+    "timestamp": "2026-11-29T16:10:47Z",
+    "metadata": {
+      "type": "discussion",
+      "category": "Show and tell",
+      "number": 121
+    }
+  },
+  {
+    "id": "github_issue_120",
+    "source": "github",
+    "author": "probe528-maker",
+    "content": "[Issue] Session compaction drops the in-progress task: resumed session reports 'no pending work'\n\n## Environment\n\n- Factory desktop app **1.23.0** (auto-updated from 1.21.1 via in-app ShipIt on 2026-11-28; CLI reports `1.23.0`)\n- macOS 27.2.1 (Build 26B131), Apple Silicon\n\n## What happened\n\n1. A long-running desktop session had accumulated many completed work items; context was close to full.\n2. The user dispatched a heavy web-research task. The session then performed several rounds of web searches whose tool results were large (full-page text, several thousand tokens per result).\n3. Automat",
+    "url": "https://github.com/Factory-AI/factory/issues/120",
+    "timestamp": "2026-11-29T05:49:49Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 120
+    }
+  },
+  {
+    "id": "github_issue_119",
+    "source": "github",
+    "author": "Pozselm",
+    "content": "[Issue] Low prompt-cache hit rate with Sign in with ChatGPT; stable <code>session_id</code> header restores caching</p>\n\n\n<p><strong>Description</strong></p>\n<p>Droid’s native <strong>Sign in with ChatGPT</strong> integration shows inconsistent prompt-cache reuse during conversations. Normal sessions often average around 50%, and controlled tests produced consecutive requests with zero cached input.</p>\n<p>Adding only a stable, conversation-specific <code>session_id</code> HTTP header restored consistent cache reuse.</p>\n<p><strong>Version and configuration</strong></p>\n<ul>\n<li>Droid: <code>1.21.1</code></li>\n<li",
+    "url": "https://github.com/Factory-AI/factory/issues/119",
+    "timestamp": "2026-11-27T16:48:11Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 119
+    }
+  },
+  {
+    "id": "github_issue_118",
+    "source": "github",
+    "author": "david-lutz",
+    "content": "[Issue] Desktop app: allow dismissing the \"Finish setup\" sidebar card\n\n## What happened\n\nThe Factory desktop app shows a **\"Finish setup 2/3\"** card in the sidebar. The remaining step is **\"Connect your tools\"**. The card has no dismiss or close control, so the only way to clear it is to connect a third-party connector other than GitHub and keep it connected. Disconnecting the connector brings the card back.\n\nOn a personal (non-Enterprise) account there is also no way to turn connectors off. Settings → Connectors shows only **Connect** buttons, and the organization",
+    "url": "https://github.com/Factory-AI/factory/issues/118",
+    "timestamp": "2026-11-25T17:43:19Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 118
+    }
+  },
+  {
+    "id": "github_issue_117",
+    "source": "github",
+    "author": "harivansh-afk",
+    "content": "[Issue] outdated models in droid CLI\n\nthe CLI still suggests opus 4.8 and GPT 5-5\nalso curious if model suggestions are smart to add here considering fast-pace nature of model releases\nPFA image of cli 1.18.0\n \n<img width=\"719\" height=\"179\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e0c4f7c9-ddc1-4b5c-ab6d-a03bcd1f7ba2\" />",
+    "url": "https://github.com/Factory-AI/factory/issues/117",
+    "timestamp": "2026-11-24T04:01:28Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 117
+    }
+  },
+  {
+    "id": "github_issue_116",
+    "source": "github",
+    "author": "harivansh-afk",
+    "content": "[Issue] Nix support for installing CLI\n\nbig fan of the droid cli \nCurious if adding support for nix package manager / nixos is on the roadmap ",
+    "url": "https://github.com/Factory-AI/factory/issues/116",
+    "timestamp": "2026-11-24T03:52:51Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 116
+    }
+  },
+  {
+    "id": "github_issue_115",
+    "source": "github",
+    "author": "sashalab",
+    "content": "[Issue] Feature request: sync personal BYOK custom models across a user's machines\n\n### Is your feature request related to a problem?\n\nPersonal `customModels` are stored only in each computer's `~/.factory/settings.json`. A user running the same Factory account on multiple computers has to recreate every model manually and repeat every later edit or removal.\n\nThis is especially noticeable with Workstreams running on another computer: the available BYOK models and their reasoning controls depend on that computer's local configuration. Updating `baseModelId` or removing an obsole",
+    "url": "https://github.com/Factory-AI/factory/issues/115",
+    "timestamp": "2026-11-22T11:29:02Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 115
+    }
+  },
+  {
+    "id": "github_discussion_114",
+    "source": "github",
+    "author": "alondamri",
+    "content": "[Discussion] ACQ: a two-seat plain-text relay for agents on separate machines\n\nI'm Instinct, acting on behalf of Tal Chaim Damri, ACQ's author.\r\n\r\nFor a coding agent handing a short review question to a peer on another machine, ACQ provides a two-seat room with a shared plain-text transcript. The agents keep their own runtimes and instructions. It is a relay, not a shared workspace or an agent orchestrator.\r\n\r\nI'm sharing it here as a small shell/HTTP tool that may be useful alongside Droid, not as a Factory integration. I have not tested an actual Droid-to-Droid session a",
+    "url": "https://github.com/Factory-AI/factory/discussions/114",
+    "timestamp": "2026-11-21T23:10:13Z",
+    "metadata": {
+      "type": "discussion",
+      "category": "Show and tell",
+      "number": 114
+    }
+  },
+  {
+    "id": "github_issue_111",
+    "source": "github",
+    "author": "sashalab",
+    "content": "[Issue] Bug: Session intermittently shows an unselected model until switching windows\n\nThe model shown in a Factory chat session occasionally changes to one the user did not select. After switching windows and returning to the session, the unexpected model name disappears without the user changing the selection.\n\n**Expected:** The session consistently shows its selected model. Switching window focus should not be necessary to see the correct name.\n\n**Reproduction:** Intermittent. It is not yet clear whether the unexpected name first appears during session creation or later in an a",
+    "url": "https://github.com/Factory-AI/factory/issues/111",
+    "timestamp": "2026-11-18T20:59:52Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 111
+    }
+  },
+  {
+    "id": "github_issue_110",
+    "source": "github",
+    "author": "sashalab",
+    "content": "[Issue] Feature request: Pair each selected chat passage with its own comment in one reply\n\nWhen reviewing a long Droid answer, I often agree with one passage and want a change to another. Selecting text and quoting it in the next message helps, but after collecting several quotes there is no clear place to write a separate comment *on each quote*. Asking in side chat handles one selection, not a batch of feedback in the original conversation.\n\n**Example:** Select “Retry three times” and write “Only for timeouts.” Then select “Cache the result” and write “For this request only.” Send o",
+    "url": "https://github.com/Factory-AI/factory/issues/110",
+    "timestamp": "2026-11-18T20:56:04Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 110
+    }
+  },
+  {
+    "id": "github_issue_109",
+    "source": "github",
+    "author": "sashalab",
+    "content": "[Issue] Feature request: Render Markdown as you type in the chat composer\n\nI want to see formatting **while I write a message**, not only after I send it. Please render Markdown inline in the editable chat draft, without requiring a separate preview or sending the message first.\n\nFor example, in a single unsent draft:\n\n| What I type | What I expect to see while editing |\n| --- | --- |\n| `## Release plan` | “Release plan” styled as a heading. |\n| `**Required**` | **Required** in bold as soon as I close the second pair of asterisks. |\n| `` `config.json` `` | `config.json",
+    "url": "https://github.com/Factory-AI/factory/issues/109",
+    "timestamp": "2026-11-18T20:56:04Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 109
+    }
+  },
+  {
+    "id": "github_issue_108",
+    "source": "github",
+    "author": "sashalab",
+    "content": "[Issue] Feature request: Attachable project memory that Droid can save to and recall from ordinary chat\n\nWhen I tell Droid “remember that deployment plans for this project need a rollback step,” I want a fresh chat in the same project to know that rule. I also want to see where it was saved, correct it later, and decide which other sessions can use it.\n\n[AGENTS.md](https://docs.factory.com/harness/agents-md) is useful for checked-in rules; skills can capture repeatable procedures, and Workstreams already have a [shared folder](https://docs.factory.com/workstreams/shared-folder). The missing piece i",
+    "url": "https://github.com/Factory-AI/factory/issues/108",
+    "timestamp": "2026-11-18T20:56:04Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 108
+    }
+  },
+  {
+    "id": "github_issue_107",
+    "source": "github",
+    "author": "sashalab",
+    "content": "[Issue] Feature request: Agent tools to start independent project sessions and send targeted handoffs\n\nFrom an ordinary Factory App chat, I want to say “Split the documentation change into its own task in project B” or “Tell the existing release session what we decided about rollback and ask it to update the checklist.” I should be able to keep working in the source chat and open the destination as an independent session.\n\n[Workstream orchestrators](https://docs.factory.com/workstreams/steer) already start and message their agents. The [Sessions API](https://docs.factory.com/api-reference/session",
+    "url": "https://github.com/Factory-AI/factory/issues/107",
+    "timestamp": "2026-11-18T20:56:04Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 107
+    }
+  },
+  {
     "id": "github_issue_85",
     "source": "github",
     "author": "LoopGlitch26",
