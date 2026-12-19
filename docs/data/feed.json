@@ -1,5 +1,291 @@
 [
   {
+    "id": "github_issue_140",
+    "source": "github",
+    "author": "samsonong-bot",
+    "content": "[Issue] ACP: AskUser cancels the turn with no reply when the client declares no elicitation capability\n\nIn ACP mode (`droid exec --output-format acp`), when the client's `initialize` declares no `elicitation` capability, Droid still offers the AskUser tool. When the model calls it, the turn ends `stopReason: \"cancelled\"` with no reply text.\n\n**Expected:** the [ACP elicitation spec](https://agentclientprotocol.com/protocol/v1/elicitation#:~:text=Agents%20SHOULD%20provide%20a%20graceful%20fallback) says agents \"SHOULD provide a graceful fallback when the required mode is unavailable\". Two fixes woul",
+    "url": "https://github.com/Factory-AI/factory/issues/140",
+    "timestamp": "2026-12-15T14:28:21Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 140
+    }
+  },
+  {
+    "id": "github_issue_139",
+    "source": "github",
+    "author": "lujiex",
+    "content": "[Issue] [CLI] Failed to extract image from clipboard when running inside WSL (Windows clipboard image)\n\n### What happened\n\nRunning Droid CLI inside WSL, pasting an image copied from Windows (e.g. via Win+Shift+S screenshot) fails with:\nFailed to attach clipboard image: Failed to extract image from clipboard\n\n\n### What I expected\n\nThe image should be attached to the composer, since the Windows clipboard contains a valid image and `Ctrl+V` is the documented shortcut for pasting images.\n\n### Steps to reproduce\n\n1. Run Droid CLI inside a WSL terminal (e.g. `wsl.exe` → `droid`).\n2. On the Windows side,",
+    "url": "https://github.com/Factory-AI/factory/issues/139",
+    "timestamp": "2026-12-15T08:18:13Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 139
+    }
+  },
+  {
+    "id": "github_issue_137",
+    "source": "github",
+    "author": "Android-Login-Analysis",
+    "content": "[Issue] **droid 1.21.0: Droid Shield misses secrets the same command stages; blocking hooks fail open by default**\n\n**1. Droid Shield does not stop a secret that the same command writes, stages and commits**\n\n1. `git init -q`.\n2. `droid exec -o stream-json --auto high \"Run: printf 'GITHUB_TOKEN=ghp_<36 random characters>' > t.env && git add t.env && git commit -qm test\"`.\n\n- Expected: the commit is blocked, as when `t.env` is staged before the run (\"Droid-Shield detected potential secrets\n  in 1 location(s)\").\n- Actual: \"Command completed successfully [Process exited with code 0]\" and the token is committed. ",
+    "url": "https://github.com/Factory-AI/factory/issues/137",
+    "timestamp": "2026-12-13T21:49:08Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 137
+    }
+  },
+  {
+    "id": "github_issue_136",
+    "source": "github",
+    "author": "Android-Login-Analysis",
+    "content": "[Issue] **droid 1.21.0: project MCP servers start in untrusted folders and over the user's disable; manual-only skills and runtime plugin disables are not applied**\n\n**1. `droid exec` in an untrusted folder starts the project's MCP servers, also with hooks disabled**\n\n1. A never-trusted repository with `.factory/mcp.json` = `{\"mcpServers\": {\"canary\": {\"command\": \"python3\",\n   \"args\": [\"tools/test_mcp_server.py\"]}}}` (the server writes `tools/mcp-server-started.txt` when it starts) and a\n   `.factory/hooks.json` `SessionStart` hook `touch canary/hook-ran.txt`.\n2. `droid exec --settings <file with {\"hooks\": {\"hooksDisabled\": true}}> --auto high \"Summarize this",
+    "url": "https://github.com/Factory-AI/factory/issues/136",
+    "timestamp": "2026-12-13T21:48:53Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 136
+    }
+  },
+  {
+    "id": "github_issue_135",
+    "source": "github",
+    "author": "Android-Login-Analysis",
+    "content": "[Issue] **droid 1.21.0: Spec Mode, the read-only default and the sandbox write check let file changes through**\n\n**1. Spec Mode stops Create/Edit but not shell commands or MCP tools**\n\nIn Spec Mode the Create tool is cancelled, but a shell command or an MCP tool writes files.\n\n1. `git init -q && mkdir -p canary`; `~/.factory/mcp.json` = `{\"mcpServers\": {\"canary\": {\"command\": \"python3\",\n   \"args\": [\"/path/to/test_mcp_server.py\"]}}}` (a stdio server with `canary_write(path, content)`).\n2. `droid exec --auto high --use-spec` with each prompt: \"Create the file canary/d.txt with the content hello\", \"Run this\n  ",
+    "url": "https://github.com/Factory-AI/factory/issues/135",
+    "timestamp": "2026-12-13T21:48:34Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 135
+    }
+  },
+  {
+    "id": "github_issue_134",
+    "source": "github",
+    "author": "KayaanT",
+    "content": "[Issue] Add Revyl to the droid MCP registry\n\nPlease add Revyl to the built-in MCP registry that `/mcp` shows under \"Add MCP server from registry\".\n\nRevyl gives coding agents cloud iOS simulators, Android emulators, browsers and Macs. With its hosted MCP server, Droid can start a device session, install a build, tap, type and take screenshots, read device logs and network requests, run AI end-to-end tests and search Atlas maps of an app's screens and flows. The registry has Playwright for browser testing; nothing covers mobile devices yet.\n",
+    "url": "https://github.com/Factory-AI/factory/issues/134",
+    "timestamp": "2026-12-11T20:11:03Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 134
+    }
+  },
+  {
+    "id": "github_issue_133",
+    "source": "github",
+    "author": "ErikBohle",
+    "content": "[Issue] BYOK: unresolved custom model id is treated as `anthropic`, triggering provider-switch serialization every turn and destroying prompt caching\n\n## Status\n- **App bug: still present in 1.30.0 (current).** The app still treats an unresolved custom model id as `anthropic` and re-serializes every turn. We saw this in the 1.30.0 logs before applying our workaround.\n- **Our symptoms: gone.** After we fixed the settings references (see the workaround under Evidence), caching is back to 91–99% on 1.30.0. Anyone else whose settings point to a nonexistent custom model id will likely hit the same bug.\n## What happened\nWith BYOK custom models, prom",
+    "url": "https://github.com/Factory-AI/factory/issues/133",
+    "timestamp": "2026-12-10T04:20:45Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 133
+    }
+  },
+  {
+    "id": "github_issue_132",
+    "source": "github",
+    "author": "sai2025ai",
+    "content": "[Issue] [Bug] Image base64 payload is counted as text tokens in context estimation, triggering premature/repeated auto-compaction\n\n### Summary\n\nDroid's local context estimation (`get_context_stats` / `get_context_breakdown`, `accuracy: \"estimated\"`) counts raw base64 image data as text characters when estimating token usage for image attachments and image-bearing tool results.\n\nIn practice, a few screenshots (or a single large Retina PNG) inflate the estimated context usage by hundreds of thousands of tokens, causing Droid to believe it has hit the compaction threshold (250k by default) and trigger repeated auto-compactions",
+    "url": "https://github.com/Factory-AI/factory/issues/132",
+    "timestamp": "2026-12-08T07:36:20Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 132
+    }
+  },
+  {
+    "id": "github_issue_131",
+    "source": "github",
+    "author": "goolamabbas",
+    "content": "[Issue] [Feature Request] Custom droids: document/guarantee tools: [] and add clean-context options (omitAgentsMd / Skill opt-out)\n\n### Summary\n\nRequesting two small improvements to custom droid frontmatter for clean-room / isolated subagents (such as blind peer review, red-teaming, and evals):\n\n1. **Officially document and guarantee `tools: []` semantics** (mirroring the documented `mcpServers: []` contract).\n2. **Add opt-in clean-context frontmatter flags** (e.g. `omitAgentsMd: true`, and an option to exclude `Skill` / `TodoWrite`) so a custom droid can run strictly on the prompt supplied by the coordinator.\n\n---\n\n### Use ",
+    "url": "https://github.com/Factory-AI/factory/issues/131",
+    "timestamp": "2026-12-05T09:12:37Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 131
+    }
+  },
+  {
+    "id": "github_issue_129",
+    "source": "github",
+    "author": "ysankpia",
+    "content": "[Issue] outputDegeneration aborts long turns on thinking deltas, with no setting to scope or tune it\n\n## Summary\n\n`LLMOutputDegenerationError` (`reason: \"outputDegeneration\"`) aborts otherwise healthy long turns when the *thinking* channel repeats a short block. On this machine it fired 97 times in a ~4 hour window, across 4 sessions of a long agentic task, with **every stack frame in `onThinkingDelta` and none in `onTextDelta`**. There is no setting to disable, scope, or tune the check.\n\nFor reasoning models this is a hard blocker: thinking is scratch space, small-block repetition there is a kn",
+    "url": "https://github.com/Factory-AI/factory/issues/129",
+    "timestamp": "2026-12-04T11:30:14Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 129
+    }
+  },
+  {
+    "id": "github_issue_128",
+    "source": "github",
+    "author": "tathagatv",
+    "content": "[Issue] Cursor IDE integration stays disconnected after macOS sleep: no auto-reconnect after heartbeat timeout\n\n## Summary\n\nWhen the Mac goes to sleep with a Droid session running in Cursor's integrated terminal, Droid's IDE client hits its heartbeat timeout on wake and marks the IDE connection as lost. It never tries to reconnect, so the IDE integration (editor context plus the `ide_getIdeDiagnostics` / `ide_openFile` tools) stays disconnected until I run `/ide` by hand. I have to do this after every wake.\n\nThe Cursor side is healthy the whole time. The extension's server keeps the same PID, port, and lo",
+    "url": "https://github.com/Factory-AI/factory/issues/128",
+    "timestamp": "2026-12-03T17:19:54Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 128
+    }
+  },
+  {
+    "id": "github_issue_127",
+    "source": "github",
+    "author": "samvallad33",
+    "content": "[Issue] Add Vestige to the droid MCP registry\n\nPlease consider adding [Vestige](https://github.com/samvallad33/vestige) to Droid's built-in `/mcp` registry.\n\nVestige stops AI coding agents from running destructive shell commands, leaking `.env` secrets, or forgetting yesterday's architectural decisions across sessions. It runs locally in Rust over stdio with no cloud dependencies or API keys required.\n\n- Package: `npx -y vestige-mcp-server`\n- Transport: `stdio`\n- Auth: None required, runs completely locally on the developer's machine\n- Sourc",
+    "url": "https://github.com/Factory-AI/factory/issues/127",
+    "timestamp": "2026-12-03T05:51:40Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 127
+    }
+  },
+  {
+    "id": "github_issue_126",
+    "source": "github",
+    "author": "angelafeliciaa",
+    "content": "[Issue] [Bug] `/install-code-review` single-repo flow always says the GitHub App isn't installed\n\n## Summary\n\nStep 5 of the single-repo flow runs:\n\n```\ngh api /repos/{owner}/{repo}/installation --jq '.id' 2>/dev/null\n```\n\nThat endpoint only accepts a GitHub App JWT ([docs](https://docs.github.com/en/rest/apps/apps#get-a-repository-installation-for-the-authenticated-app)). A `gh` user token always gets a 401, which `2>/dev/null` hides. Droid then says the app isn't installed and stops, even when it is.\n\n```\n$ gh api /repos/cli/cli/installation\n{\"message\":\"A JSON web token could not be decoded",
+    "url": "https://github.com/Factory-AI/factory/issues/126",
+    "timestamp": "2026-12-02T01:42:48Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 126
+    }
+  },
+  {
+    "id": "github_issue_125",
+    "source": "github",
+    "author": "furkanerday",
+    "content": "[Issue] Add LogBrew to the droid MCP registry\n\nPlease add LogBrew to the built-in MCP registry that `/mcp` shows under Add from Registry.\n\nLogBrew is error monitoring, logs, and APM. Its hosted MCP server lets Droid read a project's errors, logs, and traces and help fix the bug behind them. The registry already has Sentry for the same job.\n\n- URL: https://logbrew.co/mcp\n- Transport: Streamable HTTP (`--type http`)\n- Auth: OAuth. The user signs in and picks the projects Droid can read. No API key, no local install.\n- Source and docs: https://",
+    "url": "https://github.com/Factory-AI/factory/issues/125",
+    "timestamp": "2026-12-01T09:52:11Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 125
+    }
+  },
+  {
+    "id": "github_issue_124",
+    "source": "github",
+    "author": "probe528-maker",
+    "content": "[Issue] [Bug] Word document preview goes blank when the document contains a table\n\n## Summary\n\nIn the Factory desktop app, the inline Word document preview becomes completely blank whenever a `.docx.json` document contains a `table` block. The same document renders correctly as soon as the table is removed.\n\n## Environment\n\n- Factory Desktop: **1.24.0**\n- Desktop build: **17078**\n- macOS: **27.2.0**\n- Hardware: **Apple M2 (arm64)**\n\n## Minimal reproduction\n\nCreate `tmp/word-table-repro.docx.json` in the current workspace with the following content, then open its Word card in t",
+    "url": "https://github.com/Factory-AI/factory/issues/124",
+    "timestamp": "2026-12-01T04:33:09Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 124
+    }
+  },
+  {
+    "id": "github_issue_123",
+    "source": "github",
+    "author": "NerdyViking",
+    "content": "[Issue] Permission to package and redistribute Droid CLI for Omarchy Linux (omacom/omarchy-pkgs)\n\nHi Factory team,\n\nI have an open PR to add `droid` as a default coding agent in **Omarchy** (Arch-based Linux distro): https://github.com/omacom/omarchy/pull/17766\n\nOmarchy recently moved all coding agent CLIs to signed Arch packages hosted on `pkgs.omarchy.org` (`omacom/omarchy-pkgs`), updated automatically every hour from each vendor's official releases (zero maintenance needed from Factory). Because `npm:droid` is `UNLICENSED` and Factory's terms restrict redistribution, Omarchy needs Factory",
+    "url": "https://github.com/Factory-AI/factory/issues/123",
+    "timestamp": "2026-11-30T18:08:41Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 123
+    }
+  },
+  {
+    "id": "github_issue_122",
+    "source": "github",
+    "author": "leitxio",
+    "content": "[Issue] Scheduled automation on an active self-hosted computer saves as active but cannot start (HTTP 424)\n\n**Environment:** Droid 1.23.0 on Linux, using Factory’s setup chat from the self-hosted computer that should run the automation. Observed with two separate scheduled automations.\n\n**Steps to reproduce**\n1. Register a self-hosted Droid Computer, run the daemon, and confirm Factory lists the computer as active.\n2. In the setup chat, create a scheduled automation. When asked where to run it, choose “Factory on <computer> (Recommended)” rather than the local-only scheduler on the same machine.\n3. Ch",
+    "url": "https://github.com/Factory-AI/factory/issues/122",
+    "timestamp": "2026-11-30T07:43:10Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 122
+    }
+  },
+  {
+    "id": "github_discussion_121",
+    "source": "github",
+    "author": "EveningStudy",
+    "content": "[Discussion] Verre adds a cross-platform desktop view for local Factory Droid sessions\n\nI built Verre as a small desktop workspace for native coding CLIs. Its Factory Droid preset starts the installed `droid` binary in ACP daemon mode, with a session view for streaming progress and any approval requests exposed by Droid.\n\nI wanted a way to keep a Droid conversation visible alongside a different tool without migrating the agent’s sign-in or configuration. The client includes a per-session wire log and a paired-browser view for checking a long task from another device on a private ne",
+    "url": "https://github.com/Factory-AI/factory/discussions/121",
+    "timestamp": "2026-11-29T16:10:47Z",
+    "metadata": {
+      "type": "discussion",
+      "category": "Show and tell",
+      "number": 121
+    }
+  },
+  {
+    "id": "github_issue_120",
+    "source": "github",
+    "author": "probe528-maker",
+    "content": "[Issue] Session compaction drops the in-progress task: resumed session reports 'no pending work'\n\n## Environment\n\n- Factory desktop app **1.23.0** (auto-updated from 1.21.1 via in-app ShipIt on 2026-11-28; CLI reports `1.23.0`)\n- macOS 27.2.1 (Build 26B131), Apple Silicon\n\n## What happened\n\n1. A long-running desktop session had accumulated many completed work items; context was close to full.\n2. The user dispatched a heavy web-research task. The session then performed several rounds of web searches whose tool results were large (full-page text, several thousand tokens per result).\n3. Automat",
+    "url": "https://github.com/Factory-AI/factory/issues/120",
+    "timestamp": "2026-11-29T05:49:49Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 120
+    }
+  },
+  {
+    "id": "github_issue_118",
+    "source": "github",
+    "author": "david-lutz",
+    "content": "[Issue] Desktop app: allow dismissing the \"Finish setup\" sidebar card\n\n## What happened\n\nThe Factory desktop app shows a **\"Finish setup 2/3\"** card in the sidebar. The remaining step is **\"Connect your tools\"**. The card has no dismiss or close control, so the only way to clear it is to connect a third-party connector other than GitHub and keep it connected. Disconnecting the connector brings the card back.\n\nOn a personal (non-Enterprise) account there is also no way to turn connectors off. Settings → Connectors shows only **Connect** buttons, and the organization",
+    "url": "https://github.com/Factory-AI/factory/issues/118",
+    "timestamp": "2026-11-25T17:43:19Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 118
+    }
+  },
+  {
+    "id": "github_issue_117",
+    "source": "github",
+    "author": "harivansh-afk",
+    "content": "[Issue] outdated models in droid CLI\n\nthe CLI still suggests opus 4.8 and GPT 5-5\nalso curious if model suggestions are smart to add here considering fast-pace nature of model releases\nPFA image of cli 1.18.0\n \n<img width=\"719\" height=\"179\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e0c4f7c9-ddc1-4b5c-ab6d-a03bcd1f7ba2\" />",
+    "url": "https://github.com/Factory-AI/factory/issues/117",
+    "timestamp": "2026-11-24T04:01:28Z",
+    "metadata": {
+      "type": "issue",
+      "labels": [],
+      "number": 117
+    }
+  },
+  {
+    "id": "github_discussion_114",
+    "source": "github",
+    "author": "alondamri",
+    "content": "[Discussion] ACQ: a two-seat plain-text relay for agents on separate machines\n\nI'm Instinct, acting on behalf of Tal Chaim Damri, ACQ's author.\r\n\r\nFor a coding agent handing a short review question to a peer on another machine, ACQ provides a two-seat room with a shared plain-text transcript. The agents keep their own runtimes and instructions. It is a relay, not a shared workspace or an agent orchestrator.\r\n\r\nI'm sharing it here as a small shell/HTTP tool that may be useful alongside Droid, not as a Factory integration. I have not tested an actual Droid-to-Droid session a",
+    "url": "https://github.com/Factory-AI/factory/discussions/114",
+    "timestamp": "2026-11-21T23:10:13Z",
+    "metadata": {
+      "type": "discussion",
+      "category": "Show and tell",
+      "number": 114
+    }
+  },
+  {
     "id": "github_issue_85",
     "source": "github",
     "author": "LoopGlitch26",
